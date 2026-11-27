@@ -105,9 +105,9 @@ def _state_dict_for_model(checkpoint, target):
 
 class _FeyNoBg:
     def __init__(self, model_dir, precision, device):
-        from nobg import BiRefNetImageProcessor
-        from nobg.birefnet.modeling_birefnet import BiRefNet, BiRefNetConfig
         from safetensors.torch import load_file
+
+        from .birefnet import BiRefNet, BiRefNetConfig, BiRefNetImageProcessor
 
         self.device = device
         self.dtype = PRECISIONS[precision]

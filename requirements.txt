@@ -1,5 +1,6 @@
-nobg==0.3.1
-transformers==5.5.4
-loadimg>=0.5.0
-datasets>=5.0.0
-huggingface-hub>=1.22.0
+torch
+numpy
+pillow
+safetensors
+transformers>=5.5.4
+huggingface-hub

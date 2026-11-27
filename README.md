@@ -4,7 +4,7 @@ FeyNoBg Matte is a ComfyUI node under **image/matting**. It takes an RGB or RGBA
 
 ## Install
 
-From your ComfyUI directory, clone the node and install its dependencies with the Python environment that runs ComfyUI. The requirements pin `nobg==0.3.1`.
+From your ComfyUI directory, clone the node and install its dependencies with the Python environment that runs ComfyUI. The node includes BiRefNet inference and supports the Swin checkpoint layouts in Transformers 5.5.4 and 5.9.
 
 ```sh
 git clone https://github.com/gazai-io/ComfyUI-FeyNoBg-Matte.git custom_nodes/ComfyUI-FeyNoBg-Matte
@@ -28,3 +28,5 @@ Run `python -m unittest discover -s tests -v` from the repository root. Set `FEY
 ## Source and license
 
 Extracted from `gazai-io/runpod-worker-comfy` release `3.6.32-gazai-cuda128-huggingface`. The standalone repository carries the source repository's [AGPL-3.0 license](LICENSE). The test path was adapted for this repository. [Worker source at extraction](https://github.com/gazai-io/runpod-worker-comfy/tree/ac332cff7e0f78aec962ff40b0e8af12d4721f7c/custom_nodes/ComfyUI-FeyNoBg-Matte)
+
+The included BiRefNet inference code is adapted from Feyn's Apache-2.0 implementation. [Upstream release 0.3.1](https://pypi.org/project/nobg/0.3.1/) · [BiRefNet license](LICENSE-BiRefNet) · [BiRefNet paper](https://arxiv.org/abs/2401.03407)

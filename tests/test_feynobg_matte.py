@@ -103,8 +103,9 @@ class FeyNoBgMatteTests(unittest.TestCase):
         processor_constructor = Mock(return_value=processor)
         weights = Mock(return_value={"decoder.weight": torch.ones(1)})
         self.enterContext(mock_modules({
-            "nobg": SimpleNamespace(BiRefNetImageProcessor=processor_constructor),
-            "nobg.birefnet.modeling_birefnet": SimpleNamespace(BiRefNet=constructor, BiRefNetConfig=config),
+            f"{SPEC.name}.birefnet": SimpleNamespace(
+                BiRefNet=constructor, BiRefNetConfig=config, BiRefNetImageProcessor=processor_constructor
+            ),
             "safetensors.torch": SimpleNamespace(load_file=weights),
         }))
         return model, config, constructor, processor_constructor, weights
@@ -304,8 +305,10 @@ class FeyNoBgMatteTests(unittest.TestCase):
 
     @unittest.skipUnless(os.getenv("FEYNOBG_TEST_MODEL_DIR"), "requires a local FeyNobg checkpoint")
     def test_real_checkpoint_matches_model_key_schema(self):
-        from nobg.birefnet.modeling_birefnet import BiRefNet, BiRefNetConfig
         from safetensors import safe_open
+
+        with mock_modules({SPEC.name: PACKAGE}):
+            from feynobg_matte.birefnet import BiRefNet, BiRefNetConfig
 
         directory = Path(os.environ["FEYNOBG_TEST_MODEL_DIR"])
         config = BiRefNetConfig(**json.loads((directory / self.nodes.MODEL_CONFIG).read_text()))
